@@ -1,0 +1,361 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import type { KitchenSettings, Order } from "@/lib/types";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import CartDrawer from "./CartDrawer";
+import { useCart } from "./CartContext";
+import {
+  CheckCircleIcon,
+  MapPinIcon,
+  PhoneIcon,
+  SparklesIcon,
+} from "./Icons";
+
+interface ContactClientProps {
+  initialSettings: Omit<KitchenSettings, "adminPin">;
+}
+
+export default function ContactClient({ initialSettings }: ContactClientProps) {
+  const { setSettingsState } = useCart();
+
+  const [contactName, setContactName] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactAddress, setContactAddress] = useState("");
+  const [contactDate, setContactDate] = useState("");
+  const [contactGuests, setContactGuests] = useState("15");
+  const [contactNotes, setContactNotes] = useState("");
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactConfirmed, setContactConfirmed] = useState<Order | null>(null);
+  const [contactError, setContactError] = useState("");
+
+  useEffect(() => {
+    setSettingsState(initialSettings);
+  }, [initialSettings, setSettingsState]);
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setContactError("");
+    setContactSubmitting(true);
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: contactName,
+          phone: contactPhone,
+          address: contactAddress || initialSettings.address,
+          orderType: "catering",
+          paymentMethod: "Cash on Delivery",
+          deliverySlot: "Bulk / Dawat Slot",
+          guestCount: Number(contactGuests) || 15,
+          eventDate: contactDate,
+          notes: contactNotes,
+          items: [],
+        }),
+      });
+      const data = (await res.json()) as { order?: Order; error?: string };
+      if (!res.ok || !data.order) {
+        setContactError(data.error ?? "Failed to send message.");
+        return;
+      }
+      setContactConfirmed(data.order);
+      setContactName("");
+      setContactPhone("");
+      setContactAddress("");
+      setContactDate("");
+      setContactNotes("");
+    } catch {
+      setContactError("Network error. Please try again.");
+    } finally {
+      setContactSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar
+        kitchenName={initialSettings.kitchenName}
+        tagline={initialSettings.tagline}
+        isOpen={initialSettings.isOpen}
+      />
+
+      <section className="border-b border-[#e7d8c0] bg-gradient-to-r from-[#fdf9f2] via-[#f5ebe0] to-[#efe2d2] py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-[#c87e1a]">
+            Get In Touch • {initialSettings.socialHandle}
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-extrabold text-[#23150b] sm:text-4xl">
+            Contact &amp; Bulk Order Inquiries
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-[#5c4b41] sm:text-base">
+            Reach out directly via phone, WhatsApp, or email — or submit a bulk lunch / family dawat inquiry below.
+          </p>
+        </div>
+      </section>
+
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-4">
+            <a
+              href={`tel:${initialSettings.phone.replace(/[^\d+]/g, "")}`}
+              className="flex items-center gap-4 rounded-2xl border border-[#e7d8c0] bg-white p-5 shadow-xs transition hover:border-[#c87e1a]"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fdf5e6] text-[#c87e1a]">
+                <PhoneIcon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#7c6a5e]">
+                  Call Us
+                </p>
+                <p className="text-base font-extrabold text-[#23150b]">
+                  {initialSettings.phone}
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={`https://wa.me/${initialSettings.whatsappNumber}`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 rounded-2xl border border-[#e7d8c0] bg-white p-5 shadow-xs transition hover:border-[#2f5233]"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e7f3e8] text-[#2f5233]">
+                <SparklesIcon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#7c6a5e]">
+                  WhatsApp Direct
+                </p>
+                <p className="text-base font-extrabold text-[#23150b]">
+                  Message Us on WhatsApp
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={`mailto:${initialSettings.email}`}
+              className="flex items-center gap-4 rounded-2xl border border-[#e7d8c0] bg-white p-5 shadow-xs transition hover:border-[#c87e1a]"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fdf6e7] text-[#d99326]">
+                <CheckCircleIcon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#7c6a5e]">
+                  Email
+                </p>
+                <p className="text-sm font-extrabold text-[#23150b] break-all">
+                  {initialSettings.email}
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={initialSettings.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 rounded-2xl border border-[#e7d8c0] bg-white p-5 shadow-xs transition hover:border-[#c87e1a]"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f6ede0] text-[#23150b]">
+                <MapPinIcon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#7c6a5e]">
+                  Location
+                </p>
+                <p className="text-base font-extrabold text-[#23150b]">
+                  {initialSettings.address} (Open in Maps)
+                </p>
+              </div>
+            </a>
+
+            <div className="rounded-2xl border border-[#e7d8c0] bg-[#23150b] p-5 text-white">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#f2be49]">
+                Kitchen Hours &amp; Social
+              </p>
+              <p className="mt-1.5 text-sm font-bold">
+                {initialSettings.openingHours}
+              </p>
+              <p className="mt-1 text-xs text-[#d9cbbd]">
+                Instagram / Official: {initialSettings.socialHandle}
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl border border-[#e7d8c0] bg-white p-6 shadow-sm sm:p-8">
+              {contactConfirmed ? (
+                <div className="space-y-4 py-8 text-center">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#e7f3e8] text-[#2f5233]">
+                    <CheckCircleIcon className="h-8 w-8" />
+                  </div>
+                  <h2 className="font-serif text-2xl font-bold text-[#23150b]">
+                    Message &amp; Inquiry Received!
+                  </h2>
+                  <p className="text-sm text-[#5c4b41]">
+                    Reference ID:{" "}
+                    <span className="font-extrabold text-[#c87e1a]">
+                      {contactConfirmed.id}
+                    </span>
+                    . We&apos;ve logged your request in our kitchen queue and will contact you shortly!
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-3 pt-2">
+                    <Link
+                      href={`/track?id=${contactConfirmed.id}`}
+                      className="rounded-xl bg-[#23150b] px-5 py-2.5 text-sm font-bold text-white"
+                    >
+                      Track Request
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setContactConfirmed(null)}
+                      className="rounded-xl border border-[#e2d1b5] px-5 py-2.5 text-sm font-bold text-[#4d3e35]"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleContactSubmit} className="space-y-4">
+                  <h2 className="font-serif text-2xl font-bold text-[#23150b]">
+                    Send a Message / Bulk Order Request
+                  </h2>
+
+                  {contactError && (
+                    <div className="rounded-xl bg-[#fbe9e7] px-4 py-2.5 text-xs font-semibold text-[#9e5e0d]">
+                      {contactError}
+                    </div>
+                  )}
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                        Your Name *
+                      </label>
+                      <input
+                        required
+                        type="text"
+                        value={contactName}
+                        onChange={(e) => setContactName(e.target.value)}
+                        placeholder="e.g. Sarah Khan"
+                        className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                        Phone / WhatsApp *
+                      </label>
+                      <input
+                        required
+                        type="tel"
+                        value={contactPhone}
+                        onChange={(e) => setContactPhone(e.target.value)}
+                        placeholder="0302-1981863"
+                        className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                        Event / Delivery Date
+                      </label>
+                      <input
+                        type="date"
+                        value={contactDate}
+                        onChange={(e) => setContactDate(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                        Estimated People / Plates
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={contactGuests}
+                        onChange={(e) => setContactGuests(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                      Karachi Area / Delivery Address
+                    </label>
+                    <input
+                      type="text"
+                      value={contactAddress}
+                      onChange={(e) => setContactAddress(e.target.value)}
+                      placeholder="e.g. Gulshan-e-Iqbal / DHA / Clifton, Karachi"
+                      className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                      Menu Selection / Message *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={contactNotes}
+                      onChange={(e) => setContactNotes(e.target.value)}
+                      placeholder="e.g. 10 Chicken Biryani, 3 Chicken Karahi (Half), 5 Golgappay plates..."
+                      className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={contactSubmitting}
+                    className="w-full rounded-xl bg-[#c87e1a] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#9e5e0d] disabled:opacity-60"
+                  >
+                    {contactSubmitting ? "Sending Message..." : "Send Message"}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Karachi Location Map */}
+        <div className="mt-12 overflow-hidden rounded-3xl border border-[#e7d8c0] bg-white shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7d8c0] px-6 py-4">
+            <div>
+              <h2 className="font-serif text-xl font-bold text-[#23150b]">
+                Our Kitchen Location &amp; Delivery Area
+              </h2>
+              <p className="text-xs text-[#6e5d52]">
+                Serving fresh homemade food across {initialSettings.address}
+              </p>
+            </div>
+            <a
+              href={initialSettings.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl bg-[#23150b] px-4 py-2 text-xs font-bold text-white hover:bg-[#c87e1a]"
+            >
+              Open Exact Pin in Google Maps →
+            </a>
+          </div>
+          <iframe
+            title="Maa Beta Kitchen Karachi Map"
+            src="https://maps.google.com/maps?q=Karachi,Pakistan&t=&z=12&ie=UTF8&iwloc=&output=embed"
+            className="h-72 w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </main>
+
+      <Footer />
+      <CartDrawer />
+    </div>
+  );
+}
