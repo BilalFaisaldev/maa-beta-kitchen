@@ -337,42 +337,44 @@ export default function HomeClient({
       </section>
 
       {/* Customer Reviews Preview */}
-      <section className="bg-white py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-widest text-[#c87e1a]">
-                Trusted Across Karachi
-              </p>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-[#23150b]">
-                What Families &amp; Foodies Say
-              </h2>
-            </div>
-            <Link
-              href="/about"
-              className="text-xs font-extrabold text-[#c87e1a] hover:underline"
-            >
-              Read Our Story &amp; FAQs →
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <blockquote
-                key={t.id}
-                className="flex flex-col justify-between rounded-3xl border border-[#e7d8c0] bg-[#fdf9f2] p-6"
-              >
-                <p className="text-sm leading-relaxed text-[#43352d]">
-                  &ldquo;{t.quote}&rdquo;
+      {testimonials.length > 0 && (
+        <section className="bg-white py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-[#c87e1a]">
+                  Trusted Across Karachi
                 </p>
-                <footer className="mt-5 border-t border-[#e7d8c0] pt-4 text-xs font-extrabold uppercase tracking-wider text-[#c87e1a]">
-                  — {t.author}
-                </footer>
-              </blockquote>
-            ))}
+                <h2 className="mt-1 font-serif text-3xl font-bold text-[#23150b]">
+                  What Families &amp; Foodies Say
+                </h2>
+              </div>
+              <Link
+                href="/about"
+                className="text-xs font-extrabold text-[#c87e1a] hover:underline"
+              >
+                Read Our Story &amp; FAQs →
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {testimonials.map((t) => (
+                <blockquote
+                  key={t.id}
+                  className="flex flex-col justify-between rounded-3xl border border-[#e7d8c0] bg-[#fdf9f2] p-6"
+                >
+                  <p className="text-sm leading-relaxed text-[#43352d]">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
+                  <footer className="mt-5 border-t border-[#e7d8c0] pt-4 text-xs font-extrabold uppercase tracking-wider text-[#c87e1a]">
+                    — {t.author}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <Footer />
       <CartDrawer />

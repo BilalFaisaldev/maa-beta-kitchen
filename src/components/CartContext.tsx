@@ -59,7 +59,7 @@ const DEFAULT_SETTINGS: Omit<KitchenSettings, "adminPin"> = {
   jazzcashNumber: "0302-1981863",
   easypaisaNumber: "0302-1981863",
   bankTitle: "Maa Beta Kitchen (Irum Faisal)",
-  bankAccountNumber: "PK00MEZN0001234567890123",
+  bankAccountNumber: "",
   isOpen: true,
   openingHours: "11:00 AM – 11:00 PM (Daily)",
 };

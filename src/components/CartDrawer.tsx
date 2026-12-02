@@ -402,14 +402,14 @@ export default function CartDrawer() {
                   {/* Promo Code Box */}
                   <div className="rounded-2xl border border-[#e7d8c0] bg-white p-3.5 space-y-2">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]">
-                      Have a Promo Code? (Try <span className="text-[#c87e1a]">MAABETA10</span>)
+                      Have a Promo Code?
                     </p>
                     <div className="flex gap-2">
                       <input
                         type="text"
                         value={promoInput}
                         onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
-                        placeholder="Enter code (e.g. MAABETA10)"
+                        placeholder="Enter promo code"
                         className="flex-1 rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs font-bold uppercase"
                       />
                       {appliedPromo ? (
@@ -573,30 +573,42 @@ export default function CartDrawer() {
                             )}
                             {paymentMethod === "Bank Transfer" && (
                               <p className="mt-0.5 text-[#3b2f28]">
-                                Account / IBAN:{" "}
-                                <strong className="break-all">
-                                  {settings.bankAccountNumber}
-                                </strong>
-                                <br />
-                                Title: {settings.bankTitle}
+                                {settings.bankAccountNumber ? (
+                                  <>
+                                    Account / IBAN:{" "}
+                                    <strong className="break-all">
+                                      {settings.bankAccountNumber}
+                                    </strong>
+                                    <br />
+                                    Title: {settings.bankTitle}
+                                  </>
+                                ) : (
+                                  <>
+                                    Please request bank account details on WhatsApp (
+                                    <strong>{settings.phone}</strong>).
+                                  </>
+                                )}
                               </p>
                             )}
                           </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              copyText(
-                                paymentMethod === "JazzCash"
-                                  ? settings.jazzcashNumber
-                                  : paymentMethod === "EasyPaisa"
-                                  ? settings.easypaisaNumber
-                                  : settings.bankAccountNumber
-                              )
-                            }
-                            className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-[#2f5233] border border-[#cce0cd]"
-                          >
-                            {copiedAccount ? "Copied!" : "Copy"}
-                          </button>
+                          {(paymentMethod !== "Bank Transfer" ||
+                            settings.bankAccountNumber) && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                copyText(
+                                  paymentMethod === "JazzCash"
+                                    ? settings.jazzcashNumber
+                                    : paymentMethod === "EasyPaisa"
+                                    ? settings.easypaisaNumber
+                                    : settings.bankAccountNumber
+                                )
+                              }
+                              className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-[#2f5233] border border-[#cce0cd]"
+                            >
+                              {copiedAccount ? "Copied!" : "Copy"}
+                            </button>
+                          )}
                         </div>
 
                         <div className="border-t border-[#d6e7d7] pt-2">
@@ -647,7 +659,7 @@ export default function CartDrawer() {
                           type="text"
                           value={customerName}
                           onChange={(e) => setCustomerName(e.target.value)}
-                          placeholder="Sarah K."
+                          placeholder="Enter your full name"
                           className="mt-1 w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
                         />
                       </div>

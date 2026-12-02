@@ -239,7 +239,7 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
                         type="text"
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="e.g. Sarah Khan"
+                        placeholder="Enter your full name"
                         className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
                       />
                     </div>

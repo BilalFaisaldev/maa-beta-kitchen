@@ -46,7 +46,7 @@ const INITIAL_DB: KitchenDatabase = {
     jazzcashNumber: "0302-1981863",
     easypaisaNumber: "0302-1981863",
     bankTitle: "Maa Beta Kitchen (Irum Faisal)",
-    bankAccountNumber: "PK00MEZN0001234567890123",
+    bankAccountNumber: "",
     isOpen: true,
     openingHours: "11:00 AM – 11:00 PM (Daily)",
     adminPin: "admin123",
@@ -350,26 +350,7 @@ const INITIAL_DB: KitchenDatabase = {
       ],
     },
   ],
-  testimonials: [
-    {
-      id: "test-1",
-      author: "Aisha & Farhan",
-      quote:
-        "Ordered Chicken Karahi and Chicken Nihari from Maa Beta Kitchen for our family dinner — felt just like pure homemade cooking with amazing spices!",
-    },
-    {
-      id: "test-2",
-      author: "Sarah K.",
-      quote:
-        "Their Chicken Biryani at Rs. 160 and crispy Golgappay are unbeatable in taste and quality. Always arrives fresh and hot.",
-    },
-    {
-      id: "test-3",
-      author: "Mr. Ahmed",
-      quote:
-        "Clean, hygienic home kitchen food. Daal Maash, Anda Channa, and Achar Gosht have become our regular weekly order.",
-    },
-  ],
+  testimonials: [],
   faqs: [
     {
       id: "faq-1",
@@ -396,122 +377,8 @@ const INITIAL_DB: KitchenDatabase = {
         "We accept Cash on Delivery, Bank Transfer, JazzCash, and EasyPaisa. You can also upload your payment receipt directly at checkout.",
     },
   ],
-  promos: [
-    {
-      id: "promo-1",
-      code: "MAABETA10",
-      discountPercent: 10,
-      minOrderAmount: 500,
-      isActive: true,
-      createdAt: "2026-11-27T08:00:00.000Z",
-    },
-    {
-      id: "promo-2",
-      code: "WELCOME15",
-      discountPercent: 15,
-      minOrderAmount: 1000,
-      isActive: true,
-      createdAt: "2026-11-27T08:05:00.000Z",
-    },
-  ],
-  orders: [
-    {
-      id: "MB-1041",
-      customerName: "Aisha & Farhan",
-      phone: "0321-5550192",
-      address: "DHA Phase 6, Karachi",
-      orderType: "delivery",
-      paymentMethod: "JazzCash",
-      deliverySlot: "Dinner (7:30 PM – 9:30 PM)",
-      notes: "Extra ginger on Nihari please.",
-      items: [
-        {
-          menuItemId: "dish-chicken-karahi",
-          name: "Chicken Karahi (Half)",
-          price: 350,
-          quantity: 1,
-        },
-        {
-          menuItemId: "dish-chicken-nihari",
-          name: "Chicken Nihari",
-          price: 350,
-          quantity: 1,
-        },
-      ],
-      subtotal: 700,
-      deliveryFee: 150,
-      total: 850,
-      status: "Preparing",
-      createdAt: "2026-11-27T08:15:00.000Z",
-      updatedAt: "2026-11-27T08:30:00.000Z",
-    },
-    {
-      id: "MB-1042",
-      customerName: "Sarah K.",
-      phone: "0302-8891204",
-      address: "Gulshan-e-Iqbal Block 7, Karachi",
-      orderType: "delivery",
-      paymentMethod: "Cash on Delivery",
-      deliverySlot: "Afternoon (1:00 PM – 3:00 PM)",
-      notes: "Keep khatta pani separate for Golgappay.",
-      items: [
-        {
-          menuItemId: "dish-chicken-biryani",
-          name: "Chicken Biryani",
-          price: 160,
-          quantity: 2,
-        },
-        {
-          menuItemId: "dish-golgappay",
-          name: "Golgappay",
-          price: 200,
-          quantity: 2,
-        },
-      ],
-      subtotal: 720,
-      deliveryFee: 150,
-      total: 870,
-      status: "Pending",
-      createdAt: "2026-11-27T09:10:00.000Z",
-      updatedAt: "2026-11-27T09:10:00.000Z",
-    },
-    {
-      id: "MB-1040",
-      customerName: "Mr. Ahmed",
-      phone: "0333-4410987",
-      address: "Clifton Block 5, Karachi",
-      orderType: "delivery",
-      paymentMethod: "EasyPaisa",
-      deliverySlot: "Dinner (7:30 PM – 9:30 PM)",
-      notes: "Medium spice for Daal Maash.",
-      items: [
-        {
-          menuItemId: "dish-achar-gosht",
-          name: "Achar Gosht",
-          price: 340,
-          quantity: 1,
-        },
-        {
-          menuItemId: "dish-daal-maash",
-          name: "Daal Maash",
-          price: 200,
-          quantity: 1,
-        },
-        {
-          menuItemId: "dish-anda-channa",
-          name: "1 Anda Channa",
-          price: 200,
-          quantity: 1,
-        },
-      ],
-      subtotal: 740,
-      deliveryFee: 150,
-      total: 890,
-      status: "Delivered",
-      createdAt: "2026-11-26T16:40:00.000Z",
-      updatedAt: "2026-11-26T18:55:00.000Z",
-    },
-  ],
+  promos: [],
+  orders: [],
 };
 
 function isPgEnabled(): boolean {

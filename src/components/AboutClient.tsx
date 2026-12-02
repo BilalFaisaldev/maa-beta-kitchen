@@ -108,34 +108,36 @@ export default function AboutClient({
       </section>
 
       {/* Customer Reviews */}
-      <section className="border-y border-[#e7d8c0] bg-[#fdf9f2] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#c87e1a]">
-              Customer Reviews
-            </p>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-[#23150b]">
-              What Families &amp; Foodies Say
-            </h2>
-          </div>
+      {testimonials.length > 0 && (
+        <section className="border-y border-[#e7d8c0] bg-[#fdf9f2] py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-[#c87e1a]">
+                Customer Reviews
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-bold text-[#23150b]">
+                What Families &amp; Foodies Say
+              </h2>
+            </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <blockquote
-                key={t.id}
-                className="flex flex-col justify-between rounded-3xl border border-[#e7d8c0] bg-white p-6 shadow-xs"
-              >
-                <p className="text-sm leading-relaxed text-[#43352d]">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <footer className="mt-5 border-t border-[#f2e9de] pt-4 text-xs font-extrabold uppercase tracking-wider text-[#c87e1a]">
-                  — {t.author}
-                </footer>
-              </blockquote>
-            ))}
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {testimonials.map((t) => (
+                <blockquote
+                  key={t.id}
+                  className="flex flex-col justify-between rounded-3xl border border-[#e7d8c0] bg-white p-6 shadow-xs"
+                >
+                  <p className="text-sm leading-relaxed text-[#43352d]">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
+                  <footer className="mt-5 border-t border-[#f2e9de] pt-4 text-xs font-extrabold uppercase tracking-wider text-[#c87e1a]">
+                    — {t.author}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* FAQ */}
       <section className="bg-white py-16">

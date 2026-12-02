@@ -19,7 +19,7 @@ const STEPS: OrderStatus[] = [
 
 function TrackOrderInner() {
   const searchParams = useSearchParams();
-  const initialId = searchParams.get("id") ?? "MB-1041";
+  const initialId = searchParams.get("id") ?? "";
   const { settings } = useCart();
 
   const [orderIdInput, setOrderIdInput] = useState(initialId);
@@ -93,8 +93,7 @@ function TrackOrderInner() {
             Track Your Order
           </h1>
           <p className="mt-2 text-sm text-[#625147]">
-            Enter your Order ID (e.g. <span className="font-bold">MB-1041</span> or{" "}
-            <span className="font-bold">MB-1042</span>) to check real-time preparation progress.
+            Enter the Order ID from your order confirmation or receipt to check real-time preparation progress.
           </p>
         </div>
 
@@ -111,7 +110,7 @@ function TrackOrderInner() {
               type="text"
               value={orderIdInput}
               onChange={(e) => setOrderIdInput(e.target.value)}
-              placeholder="Enter Order ID (e.g. MB-1041)"
+              placeholder="Enter your Order ID"
               className="w-full rounded-xl border border-[#e2d1b5] bg-white py-3 pl-10 pr-4 text-sm font-bold uppercase text-[#23150b] focus:border-[#c87e1a] focus:outline-none"
             />
           </div>
