@@ -7,6 +7,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CartDrawer from "./CartDrawer";
 import { useCart } from "./CartContext";
+import ClerkAuthGate from "./ClerkAuthGate";
 import {
   CheckCircleIcon,
   MapPinIcon,
@@ -19,7 +20,7 @@ interface ContactClientProps {
 }
 
 export default function ContactClient({ initialSettings }: ContactClientProps) {
-  const { setSettingsState } = useCart();
+  const { setSettingsState, clerkEnabled } = useCart();
 
   const [contactName, setContactName] = useState("");
   const [contactPhone, setContactPhone] = useState("");
@@ -333,13 +334,51 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={contactSubmitting}
-                    className="w-full rounded-xl bg-[#c87e1a] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#9e5e0d] disabled:opacity-60"
-                  >
-                    {contactSubmitting ? "Sending Message..." : "Send Message"}
-                  </button>
+                  {clerkEnabled ? (
+                    <ClerkAuthGate
+                      signedIn={
+                        <button
+                          type="submit"
+                          disabled={contactSubmitting}
+                          className="w-full rounded-xl bg-[#c87e1a] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#9e5e0d] disabled:opacity-60"
+                        >
+                          {contactSubmitting ? "Sending Message..." : "Send Message"}
+                        </button>
+                      }
+                      signedOut={
+                        <div className="rounded-2xl border border-[#c87e1a]/40 bg-[#fdf5e6] p-4 space-y-2.5">
+                          <p className="text-xs font-extrabold text-[#23150b]">
+                            Sign In or Sign Up Required to Submit Bulk Order Requests
+                          </p>
+                          <p className="text-xs text-[#5c4b41]">
+                            To prevent spam and save your inquiry to your account, please sign in or create an account first.
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            <Link
+                              href="/sign-in"
+                              className="inline-flex min-h-[40px] items-center rounded-xl bg-[#23150b] px-4 py-2 text-xs font-bold text-[#f2be49] hover:bg-[#3a2413]"
+                            >
+                              Sign In to Submit
+                            </Link>
+                            <Link
+                              href="/sign-up"
+                              className="inline-flex min-h-[40px] items-center rounded-xl border border-[#c87e1a] bg-white px-4 py-2 text-xs font-bold text-[#9e5e0d] hover:bg-[#fdf9f2]"
+                            >
+                              Create Account
+                            </Link>
+                          </div>
+                        </div>
+                      }
+                    />
+                  ) : (
+                    <button
+                      type="submit"
+                      disabled={contactSubmitting}
+                      className="w-full rounded-xl bg-[#c87e1a] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#9e5e0d] disabled:opacity-60"
+                    >
+                      {contactSubmitting ? "Sending Message..." : "Send Message"}
+                    </button>
+                  )}
                 </form>
               )}
             </div>

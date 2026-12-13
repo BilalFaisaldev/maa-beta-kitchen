@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { auth } from "@clerk/nextjs/server";
+import { isClerkConfigured } from "@/lib/admin-auth";
 import { saveUploadedImage } from "@/lib/uploads";
 
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -13,6 +15,16 @@ const MIME_TO_EXT: Record<string, string> = {
 
 export async function POST(req: Request) {
   try {
+    if (isClerkConfigured()) {
+      const { userId } = await auth();
+      if (!userId) {
+        return NextResponse.json(
+          { error: "Please sign in or sign up before uploading payment proof." },
+          { status: 401 }
+        );
+      }
+    }
+
     const formData = await req.formData();
     const file = formData.get("file");
 

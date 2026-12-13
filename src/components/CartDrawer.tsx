@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import type { Order, OrderType, PaymentMethod, PromoCode } from "@/lib/types";
 import { useCart } from "./CartContext";
+import ClerkAuthGate from "./ClerkAuthGate";
 import ClerkCheckoutHelper from "./ClerkCheckoutHelper";
 import {
   CheckCircleIcon,
@@ -481,9 +482,39 @@ export default function CartDrawer() {
                     </h3>
 
                     {clerkEnabled && (
-                      <ClerkCheckoutHelper
-                        customerName={customerName}
-                        onPrefillName={setCustomerName}
+                      <ClerkAuthGate
+                        signedIn={
+                          <ClerkCheckoutHelper
+                            customerName={customerName}
+                            onPrefillName={setCustomerName}
+                          />
+                        }
+                        signedOut={
+                          <div className="rounded-xl border border-[#c87e1a]/40 bg-[#fdf5e6] p-3.5 text-xs space-y-2.5">
+                            <p className="font-extrabold text-[#23150b]">
+                              Sign In Required to Place Your Order
+                            </p>
+                            <p className="text-[#5c4b41]">
+                              Please sign in or create an account first so we can verify and link your order to your account. Your cart items will stay saved!
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              <Link
+                                href="/sign-in"
+                                onClick={() => setIsCartOpen(false)}
+                                className="inline-flex min-h-[38px] items-center rounded-lg bg-[#23150b] px-3.5 py-1.5 text-xs font-bold text-[#f2be49] hover:bg-[#3a2413]"
+                              >
+                                Sign In
+                              </Link>
+                              <Link
+                                href="/sign-up"
+                                onClick={() => setIsCartOpen(false)}
+                                className="inline-flex min-h-[38px] items-center rounded-lg border border-[#c87e1a] bg-white px-3.5 py-1.5 text-xs font-bold text-[#9e5e0d] hover:bg-[#fdf9f2]"
+                              >
+                                Create Account
+                              </Link>
+                            </div>
+                          </div>
+                        }
                       />
                     )}
 
@@ -779,14 +810,47 @@ export default function CartDrawer() {
                   </div>
                 </div>
 
-                <button
-                  type="submit"
-                  form="checkout-form"
-                  disabled={submittingOrder}
-                  className="w-full rounded-xl bg-[#c87e1a] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#9e5e0d] disabled:opacity-60"
-                >
-                  {submittingOrder ? "Placing Order..." : "Confirm & Place Order"}
-                </button>
+                {clerkEnabled ? (
+                  <ClerkAuthGate
+                    signedIn={
+                      <button
+                        type="submit"
+                        form="checkout-form"
+                        disabled={submittingOrder}
+                        className="w-full rounded-xl bg-[#c87e1a] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#9e5e0d] disabled:opacity-60"
+                      >
+                        {submittingOrder ? "Placing Order..." : "Confirm & Place Order"}
+                      </button>
+                    }
+                    signedOut={
+                      <div className="space-y-2">
+                        <Link
+                          href="/sign-in"
+                          onClick={() => setIsCartOpen(false)}
+                          className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#23150b] py-3 text-sm font-bold text-[#f2be49] shadow-md transition hover:bg-[#3a2413]"
+                        >
+                          Sign In to Place Order →
+                        </Link>
+                        <Link
+                          href="/sign-up"
+                          onClick={() => setIsCartOpen(false)}
+                          className="flex min-h-[40px] w-full items-center justify-center rounded-xl border border-[#c87e1a] bg-white py-2 text-xs font-bold text-[#9e5e0d] hover:bg-[#fdf9f2]"
+                        >
+                          New Here? Sign Up Free
+                        </Link>
+                      </div>
+                    }
+                  />
+                ) : (
+                  <button
+                    type="submit"
+                    form="checkout-form"
+                    disabled={submittingOrder}
+                    className="w-full rounded-xl bg-[#c87e1a] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#9e5e0d] disabled:opacity-60"
+                  >
+                    {submittingOrder ? "Placing Order..." : "Confirm & Place Order"}
+                  </button>
+                )}
               </div>
             )}
           </div>

@@ -21,6 +21,30 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    let clerkUserId: string | undefined;
+    let clerkUserEmail: string | undefined;
+
+    if (isClerkConfigured()) {
+      const session = await auth();
+      if (!session.userId) {
+        return NextResponse.json(
+          {
+            error:
+              "Please sign in or create an account before placing an order.",
+            authRequired: true,
+          },
+          { status: 401 }
+        );
+      }
+      clerkUserId = session.userId;
+      try {
+        const user = await currentUser();
+        clerkUserEmail = user?.emailAddresses?.[0]?.emailAddress;
+      } catch {
+        clerkUserEmail = undefined;
+      }
+    }
+
     const body = (await req.json()) as {
       customerName?: string;
       phone?: string;
@@ -158,21 +182,6 @@ export async function POST(req: Request) {
       String(body.paymentProofUrl).startsWith("/api/uploads/")
         ? String(body.paymentProofUrl)
         : undefined;
-
-    let clerkUserId: string | undefined;
-    let clerkUserEmail: string | undefined;
-    if (isClerkConfigured()) {
-      try {
-        const session = await auth();
-        if (session.userId) {
-          clerkUserId = session.userId;
-          const user = await currentUser();
-          clerkUserEmail = user?.emailAddresses?.[0]?.emailAddress;
-        }
-      } catch {
-        // allow guest checkout if Clerk session unavailable
-      }
-    }
 
     const order = await createOrder({
       userId: clerkUserId,
