@@ -159,7 +159,7 @@ export default function CartDrawer() {
           phone,
           address:
             orderType === "pickup"
-              ? `Pickup from ${settings.kitchenName}, Karachi`
+              ? `Kitchen Pickup — ${settings.kitchenName}, ${settings.address} (exact directions confirmed on WhatsApp)`
               : address,
           orderType,
           paymentMethod,
@@ -254,7 +254,7 @@ export default function CartDrawer() {
                 <p className="text-xs text-[#6e5d52]">
                   {confirmedOrder
                     ? `Order ${confirmedOrder.id} saved to kitchen queue`
-                    : `${cartCount} items ready for checkout`}
+                    : `${cartCount} ${cartCount === 1 ? "item" : "items"} ready for checkout`}
                 </p>
               </div>
               <button
@@ -355,11 +355,17 @@ export default function CartDrawer() {
                         key={entry.id}
                         className="flex items-center gap-3 rounded-2xl border border-[#e7d8c0] bg-white p-3"
                       >
-                        <img
-                          src={entry.image}
-                          alt={entry.name}
-                          className="h-14 w-14 shrink-0 rounded-xl object-cover"
-                        />
+                        {entry.image ? (
+                          <img
+                            src={entry.image}
+                            alt={entry.name}
+                            className="h-14 w-14 shrink-0 rounded-xl object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#f6ede0] text-xs font-extrabold text-[#c87e1a]">
+                            MBK
+                          </div>
+                        )}
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-bold text-[#23150b]">
                             {entry.name}
@@ -514,13 +520,17 @@ export default function CartDrawer() {
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]">
+                        <label
+                          htmlFor="checkout-slot"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]"
+                        >
                           Time Slot
                         </label>
                         <select
+                          id="checkout-slot"
                           value={deliverySlot}
                           onChange={(e) => setDeliverySlot(e.target.value)}
-                          className="mt-1 w-full rounded-xl border border-[#e2d1b5] bg-white px-3 py-2 text-xs font-semibold"
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[#e2d1b5] bg-white px-3 py-2 text-xs font-semibold"
                         >
                           {DELIVERY_SLOTS.map((slot) => (
                             <option key={slot} value={slot}>
@@ -530,15 +540,19 @@ export default function CartDrawer() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]">
+                        <label
+                          htmlFor="checkout-payment"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]"
+                        >
                           Payment Method
                         </label>
                         <select
+                          id="checkout-payment"
                           value={paymentMethod}
                           onChange={(e) =>
                             setPaymentMethod(e.target.value as PaymentMethod)
                           }
-                          className="mt-1 w-full rounded-xl border border-[#e2d1b5] bg-white px-3 py-2 text-xs font-semibold"
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[#e2d1b5] bg-white px-3 py-2 text-xs font-semibold"
                         >
                           {PAYMENT_METHODS.map((pm) => (
                             <option key={pm} value={pm}>
@@ -651,59 +665,79 @@ export default function CartDrawer() {
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]">
+                        <label
+                          htmlFor="checkout-name"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]"
+                        >
                           Full Name *
                         </label>
                         <input
+                          id="checkout-name"
                           required
                           type="text"
                           value={customerName}
                           onChange={(e) => setCustomerName(e.target.value)}
                           placeholder="Enter your full name"
-                          className="mt-1 w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]">
+                        <label
+                          htmlFor="checkout-phone"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]"
+                        >
                           Phone Number *
                         </label>
                         <input
+                          id="checkout-phone"
                           required
                           type="tel"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="0302-1981863"
-                          className="mt-1 w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
                         />
                       </div>
                     </div>
 
-                    {orderType === "delivery" && (
+                    {orderType === "delivery" ? (
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]">
+                        <label
+                          htmlFor="checkout-address"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]"
+                        >
                           Delivery Address (Karachi) *
                         </label>
                         <input
+                          id="checkout-address"
                           required
                           type="text"
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
-                          placeholder="House / Flat #, Block, Area"
-                          className="mt-1 w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
+                          placeholder="House / Flat #, Block, Area (Karachi)"
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
                         />
+                      </div>
+                    ) : (
+                      <div className="rounded-xl border border-[#e7d8c0] bg-[#fdf9f2] px-3 py-2 text-[11px] text-[#5c4b41]">
+                        Kitchen Pickup is available in Karachi — exact pickup directions are confirmed on WhatsApp after placing your order.
                       </div>
                     )}
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]">
+                      <label
+                        htmlFor="checkout-notes"
+                        className="block text-[11px] font-bold uppercase tracking-wider text-[#6e5d52]"
+                      >
                         Spice / Cooking Notes
                       </label>
                       <input
+                        id="checkout-notes"
                         type="text"
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="e.g. Less spicy, extra raita/ginger..."
-                        className="mt-1 w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
+                        className="mt-1 min-h-[40px] w-full rounded-xl border border-[#e2d1b5] px-3 py-2 text-xs"
                       />
                     </div>
                   </form>

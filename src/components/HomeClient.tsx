@@ -183,11 +183,11 @@ export default function HomeClient({
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#23150b]">
-                Fast Karachi Delivery &amp; Pickup
+                Karachi Delivery &amp; Kitchen Pickup
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[#6e5d52]">
                 Free delivery on orders {initialSettings.currencySymbol}{" "}
-                {initialSettings.freeDeliveryThreshold.toLocaleString()}+ or self-pickup from our kitchen.
+                {initialSettings.freeDeliveryThreshold.toLocaleString()}+ across Karachi, or Kitchen Pickup (details confirmed on WhatsApp).
               </p>
             </div>
           </div>
@@ -248,10 +248,10 @@ export default function HomeClient({
                 </p>
               </div>
               <Link
-                href="/menu?category=Drinks%20(Coming%20Soon)"
+                href="/menu"
                 className="shrink-0 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20"
               >
-                Preview Drinks →
+                Explore Menu →
               </Link>
             </div>
           </div>
@@ -263,10 +263,10 @@ export default function HomeClient({
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7 space-y-4">
             <p className="text-xs font-extrabold uppercase tracking-widest text-[#2f5233]">
-              Value Combos &amp; Daily Meals
+              Curated Meal Combos &amp; Daily Tiffins
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#23150b] sm:text-4xl">
-              Save More With Family &amp; Office Combos
+              Family &amp; Office Meal Combos
             </h2>
             <p className="text-sm leading-relaxed text-[#5c4b41] sm:text-base">
               Whether you want a quick Biryani + Golgappay lunch or a complete Karahi &amp; Nihari family dinner, explore our ready-made meal combos or request a custom bulk order.

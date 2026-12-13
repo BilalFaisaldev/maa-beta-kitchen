@@ -1,9 +1,17 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { auth } from "@clerk/nextjs/server";
+import { isAdminRequest, isClerkConfigured } from "@/lib/admin-auth";
 import { getOrderById, getPublicSettings } from "@/lib/db";
 import ReceiptClient from "@/components/ReceiptClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Order Receipt | Maa Beta Kitchen",
+  description: "View and print your order summary.",
+};
 
 export default async function ReceiptPage({
   params,
@@ -35,5 +43,34 @@ export default async function ReceiptPage({
     );
   }
 
-  return <ReceiptClient order={order} settings={settings} />;
+  const isAdmin = await isAdminRequest();
+  let isOwner = false;
+  if (!isAdmin && order.userId && isClerkConfigured()) {
+    try {
+      const { userId } = await auth();
+      isOwner = Boolean(userId && userId === order.userId);
+    } catch {
+      isOwner = false;
+    }
+  }
+
+  const safeOrder =
+    isAdmin || isOwner
+      ? order
+      : {
+          ...order,
+          customerName: "Customer (Protected)",
+          phone: "Hidden for privacy",
+          address:
+            order.orderType === "pickup"
+              ? "Kitchen Pickup"
+              : "Karachi Delivery",
+          notes: "",
+          promoCode: undefined,
+          paymentProofUrl: undefined,
+          userId: undefined,
+          userEmail: undefined,
+        };
+
+  return <ReceiptClient order={safeOrder} settings={settings} />;
 }

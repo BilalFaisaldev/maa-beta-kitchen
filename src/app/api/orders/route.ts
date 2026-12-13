@@ -49,7 +49,7 @@ export async function POST(req: Request) {
         : "delivery";
     const address =
       orderType === "pickup"
-        ? "Pickup from Maa Beta Kitchen, Karachi"
+        ? "Kitchen Pickup — Maa Beta Kitchen, Karachi (exact pickup directions confirmed on WhatsApp)"
         : String(body.address ?? "").trim();
     const paymentMethod: PaymentMethod = VALID_PAYMENTS.includes(
       body.paymentMethod as PaymentMethod

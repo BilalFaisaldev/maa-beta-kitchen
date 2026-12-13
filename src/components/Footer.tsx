@@ -2,29 +2,25 @@
 
 import React from "react";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { useCart } from "./CartContext";
 
 export default function Footer() {
   const { settings } = useCart();
 
   return (
-    <footer className="mt-auto border-t border-[#e7d8c0] bg-[#fdf9f2] py-12">
+    <footer className="mt-auto border-t border-[#e7d8c0] bg-[#fdf9f2] pt-12 pb-24 md:pb-10">
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#e7d8c0] bg-white p-6 sm:p-8">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-[#c87e1a]">
-            About the Developer
-          </p>
-          <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#43352d]">
-            Hi! I&apos;m <strong>Bilal</strong>, a 16-year-old full stack web developer and student from Pakistan. I designed and developed this website for my family&apos;s home-based kitchen — <strong>maabetakitchen</strong>. I&apos;m passionate about creating beautiful and functional websites and continuously learning new coding skills. If you&apos;d like to connect or work together, feel free to reach out!
-          </p>
-        </div>
-
-        <div className="grid gap-8 border-t border-[#e7d8c0] pt-8 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-3">
           <div className="flex items-start gap-3.5">
             <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e7d8c0] bg-white p-0.5 shadow-xs">
               <img
                 src="/images/logo.jpg"
-                alt="Maa Beta Kitchen Logo"
+                alt={`${settings.kitchenName} Logo`}
+                width={56}
+                height={56}
+                loading="eager"
+                decoding="sync"
                 className="h-full w-full object-contain"
               />
             </div>
@@ -45,26 +41,26 @@ export default function Footer() {
             <p className="text-xs font-extrabold uppercase tracking-wider text-[#23150b]">
               Quick Pages
             </p>
-            <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-bold text-[#4d3e35]">
-              <Link href="/" className="hover:text-[#c87e1a]">
+            <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs font-bold text-[#4d3e35]">
+              <Link href="/" className="py-1 hover:text-[#c87e1a]">
                 Home
               </Link>
-              <Link href="/menu" className="hover:text-[#c87e1a]">
+              <Link href="/menu" className="py-1 hover:text-[#c87e1a]">
                 Full Menu
               </Link>
-              <Link href="/combos" className="hover:text-[#c87e1a]">
+              <Link href="/combos" className="py-1 hover:text-[#c87e1a]">
                 Combos &amp; Tiffin
               </Link>
-              <Link href="/about" className="hover:text-[#c87e1a]">
+              <Link href="/about" className="py-1 hover:text-[#c87e1a]">
                 About &amp; FAQ
               </Link>
-              <Link href="/contact" className="hover:text-[#c87e1a]">
+              <Link href="/contact" className="py-1 hover:text-[#c87e1a]">
                 Contact Us
               </Link>
-              <Link href="/track" className="hover:text-[#c87e1a]">
+              <Link href="/track" className="py-1 hover:text-[#c87e1a]">
                 Track Order
               </Link>
-              <Link href="/my-orders" className="hover:text-[#c87e1a]">
+              <Link href="/my-orders" className="py-1 hover:text-[#c87e1a]">
                 My Orders
               </Link>
             </div>
@@ -75,10 +71,14 @@ export default function Footer() {
               Contact &amp; Hours
             </p>
             <p>Call / WhatsApp: {settings.phone}</p>
-            <p>Email: {settings.email}</p>
+            <p className="break-all">Email: {settings.email}</p>
             <p>Hours: {settings.openingHours}</p>
-            <p>Location: {settings.address}</p>
+            <p>City: {settings.address} (Delivery area &amp; pickup confirmed on WhatsApp)</p>
           </div>
+        </div>
+
+        <div className="border-t border-[#e7d8c0] pt-6 text-center text-xs font-semibold text-[#6e5d52]">
+          © {SITE_CONFIG.copyrightYear} {settings.kitchenName}. All rights reserved.
         </div>
       </div>
     </footer>

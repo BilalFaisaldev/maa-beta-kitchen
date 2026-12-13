@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { DEFAULT_PUBLIC_SETTINGS } from "@/lib/site-config";
 import type { KitchenSettings, Order } from "@/lib/types";
 
 export interface CartEntry {
@@ -41,28 +42,7 @@ interface CartContextValue {
   clerkEnabled: boolean;
 }
 
-const DEFAULT_SETTINGS: Omit<KitchenSettings, "adminPin"> = {
-  kitchenName: "Maa Beta Kitchen",
-  tagline: "Authentic Home-Cooked Desi Meals & Street Specials",
-  heroTitle: "Ghar Ka Asli Zaika, Rozana Taza Tayyar",
-  heroSubtitle:
-    "Fresh homemade Biryani, Achar Gosht, Daal Maash, Anda Channa, Chicken Karahi, Chicken Nihari & crispy Golgappay — cooked fresh daily in our home kitchen.",
-  phone: "0302-1981863",
-  whatsappNumber: "923021981863",
-  email: "irumfaisalirum0@gmail.com",
-  address: "Karachi, Pakistan",
-  mapsUrl: "https://maps.app.goo.gl/MHFZ1xjpQXU8Kigp7",
-  socialHandle: "@MAA_BETA_KITCHEN_OFFICIAL",
-  currencySymbol: "Rs.",
-  deliveryFee: 150,
-  freeDeliveryThreshold: 1500,
-  jazzcashNumber: "0302-1981863",
-  easypaisaNumber: "0302-1981863",
-  bankTitle: "Maa Beta Kitchen (Irum Faisal)",
-  bankAccountNumber: "",
-  isOpen: true,
-  openingHours: "11:00 AM – 11:00 PM (Daily)",
-};
+const DEFAULT_SETTINGS: Omit<KitchenSettings, "adminPin"> = DEFAULT_PUBLIC_SETTINGS;
 
 const STORAGE_KEY = "mbk_cart_v1";
 

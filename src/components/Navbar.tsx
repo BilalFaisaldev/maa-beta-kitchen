@@ -40,18 +40,22 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#e7d8c0] bg-[#fdf9f2]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#e7d8c0] bg-white p-0.5 shadow-sm transition-transform group-hover:scale-105">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 lg:px-8">
+        <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#e7d8c0] bg-white p-0.5 shadow-sm transition-transform group-hover:scale-105 sm:h-12 sm:w-12">
             <img
               src="/images/logo.jpg"
               alt="Maa Beta Kitchen Logo"
+              width={48}
+              height={48}
+              loading="eager"
+              decoding="sync"
               className="h-full w-full object-contain"
             />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-serif text-lg font-extrabold tracking-tight text-[#23150b] sm:text-xl">
+              <span className="truncate font-serif text-base font-extrabold tracking-tight text-[#23150b] sm:text-xl">
                 {brandName}
               </span>
               <span
@@ -98,13 +102,13 @@ export default function Navbar({
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {clerkEnabled ? (
             <ClerkNavControls />
           ) : (
             <Link
               href="/sign-in"
-              className="hidden sm:inline-flex rounded-xl border border-[#d8c8b6] bg-white px-3 py-2 text-xs font-bold text-[#23150b] transition hover:border-[#c87e1a] hover:text-[#9e5e0d]"
+              className="hidden min-h-[40px] items-center sm:inline-flex rounded-xl border border-[#d8c8b6] bg-white px-3 py-2 text-xs font-bold text-[#23150b] transition hover:border-[#c87e1a] hover:text-[#9e5e0d]"
             >
               Sign In
             </Link>
@@ -114,12 +118,12 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-2 rounded-xl bg-[#23150b] px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3a2413]"
+              className="relative flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#23150b] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#3a2413] sm:gap-2 sm:px-3.5 sm:text-sm"
             >
-              <ShoppingBagIcon className="h-4 w-4 text-[#f2be49]" />
+              <ShoppingBagIcon className="h-4 w-4 shrink-0 text-[#f2be49]" />
               <span className="hidden sm:inline">Cart</span>
               {cartCount > 0 && (
-                <span className="rounded-full bg-[#c87e1a] px-2 py-0.5 text-xs font-bold text-white">
+                <span className="whitespace-nowrap rounded-full bg-[#c87e1a] px-2 py-0.5 text-[11px] font-bold text-white sm:text-xs">
                   {cartCount} • {settings.currencySymbol}{" "}
                   {subtotal.toLocaleString()}
                 </span>
@@ -130,7 +134,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="rounded-xl border border-[#d8c8b6] bg-white px-3 py-2 text-xs font-bold text-[#23150b] lg:hidden"
+            className="min-h-[42px] rounded-xl border border-[#d8c8b6] bg-white px-3 py-2 text-xs font-bold text-[#23150b] lg:hidden"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? <XIcon className="h-4 w-4" /> : "Menu ☰"}
@@ -152,7 +156,7 @@ export default function Navbar({
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`rounded-xl px-3 py-2.5 text-xs font-bold ${
+                  className={`flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-xs font-bold ${
                     active
                       ? "bg-[#23150b] text-[#f2be49]"
                       : "bg-[#fdf9f2] text-[#4d3e35]"
@@ -165,7 +169,7 @@ export default function Navbar({
             <Link
               href="/my-orders"
               onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 rounded-xl bg-[#fdf9f2] px-3 py-2.5 text-center text-xs font-bold text-[#4d3e35]"
+              className="col-span-2 flex min-h-[44px] items-center justify-center rounded-xl bg-[#fdf9f2] px-3 py-2.5 text-center text-xs font-bold text-[#4d3e35]"
             >
               My Orders
             </Link>

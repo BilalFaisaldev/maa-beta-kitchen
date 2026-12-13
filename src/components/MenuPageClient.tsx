@@ -25,7 +25,6 @@ const CATEGORIES: Array<"All" | MenuCategory> = [
   "Biryani & Rice",
   "Desi Mains & Daal",
   "Street Specials",
-  "Drinks (Coming Soon)",
 ];
 
 export default function MenuPageClient({
@@ -233,9 +232,13 @@ export default function MenuPageClient({
           </div>
         )}
 
-        {/* Coming Soon Drinks Showcase */}
+        {/* Coming Soon Drinks Showcase — only on completely unfiltered menu */}
         {comingSoonDrinks.length > 0 &&
-          selectedCategory !== "Drinks (Coming Soon)" && (
+          selectedCategory === "All" &&
+          dietFilter === "all" &&
+          spiceFilter === "All" &&
+          !searchQuery.trim() &&
+          filteredMenu.length > 0 && (
             <div className="mt-14 rounded-3xl border border-[#e7d8c0] bg-[#23150b] p-6 text-white sm:p-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -264,10 +267,10 @@ export default function MenuPageClient({
                   >
                     <div>
                       <p className="text-sm font-bold text-white">{drink.name}</p>
-                      <p className="text-[11px] text-[#bfa995]">Coming Soon</p>
+                      <p className="text-[11px] text-[#bfa995]">Launching Soon</p>
                     </div>
                     <span className="rounded-lg bg-[#f2be49]/20 px-2.5 py-1 text-xs font-extrabold text-[#f2be49]">
-                      {drink.priceLabel || "Rs. ?"}
+                      Soon
                     </span>
                   </div>
                 ))}

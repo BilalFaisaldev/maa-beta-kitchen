@@ -1,8 +1,16 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { getPublicSettings, readDb } from "@/lib/db";
 import CombosClient from "@/components/CombosClient";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Meal Combos & Tiffins | Maa Beta Kitchen",
+  description:
+    "Explore daily meal combos and request custom lunch or family dawat bundles in Karachi.",
+};
 
 async function CombosLoader() {
   const [db, settings] = await Promise.all([readDb(), getPublicSettings()]);
@@ -16,13 +24,7 @@ async function CombosLoader() {
 
 export default function CombosPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#fdf9f2] text-sm font-bold text-[#6e5d52]">
-          Loading Meal Combos...
-        </div>
-      }
-    >
+    <Suspense fallback={<PageSkeleton sectionTitle="Meal Combos & Tiffins" />}>
       <CombosLoader />
     </Suspense>
   );

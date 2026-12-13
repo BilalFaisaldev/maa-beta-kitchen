@@ -1,8 +1,16 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { getPublicSettings, readDb } from "@/lib/db";
 import HomeClient from "@/components/HomeClient";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Maa Beta Kitchen | Home-Cooked Biryani, Karahi, Nihari & Golgappay",
+  description:
+    "Fresh home-cooked Pakistani Biryani, Achar Gosht, Daal Maash, Anda Channa, Chicken Karahi, Chicken Nihari & crispy Golgappay in Karachi.",
+};
 
 async function HomeLoader() {
   const [db, settings] = await Promise.all([readDb(), getPublicSettings()]);
@@ -23,13 +31,7 @@ async function HomeLoader() {
 
 export default function HomePage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#fdf9f2] text-sm font-bold text-[#6e5d52]">
-          Loading Maa Beta Kitchen...
-        </div>
-      }
-    >
+    <Suspense fallback={<PageSkeleton />}>
       <HomeLoader />
     </Suspense>
   );

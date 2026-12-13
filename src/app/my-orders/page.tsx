@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import Navbar from "@/components/Navbar";
@@ -8,6 +9,12 @@ import { isClerkConfigured } from "@/lib/admin-auth";
 import { getOrdersByUser, getPublicSettings } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "My Orders | Maa Beta Kitchen",
+  description:
+    "View your Maa Beta Kitchen order history, receipts, and live kitchen status.",
+};
 
 export default async function MyOrdersPage() {
   const clerkReady = isClerkConfigured();

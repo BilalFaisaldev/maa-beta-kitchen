@@ -1,5 +1,10 @@
 import { promises as fs } from "fs";
+import crypto from "crypto";
 import path from "path";
+import {
+  buildMealCombosFromMenu,
+  DEFAULT_PUBLIC_SETTINGS,
+} from "./site-config";
 import type {
   KitchenDatabase,
   KitchenSettings,
@@ -29,27 +34,8 @@ const DB_PATH = path.join(DATA_DIR, "db.json");
 
 const INITIAL_DB: KitchenDatabase = {
   settings: {
-    kitchenName: "Maa Beta Kitchen",
-    tagline: "Authentic Home-Cooked Desi Meals & Street Specials",
-    heroTitle: "Ghar Ka Asli Zaika, Rozana Taza Tayyar",
-    heroSubtitle:
-      "Fresh homemade Biryani, Achar Gosht, Daal Maash, Anda Channa, Chicken Karahi, Chicken Nihari & crispy Golgappay — cooked fresh daily in our home kitchen.",
-    phone: "0302-1981863",
-    whatsappNumber: "923021981863",
-    email: "irumfaisalirum0@gmail.com",
-    address: "Karachi, Pakistan",
-    mapsUrl: "https://maps.app.goo.gl/MHFZ1xjpQXU8Kigp7",
-    socialHandle: "@MAA_BETA_KITCHEN_OFFICIAL",
-    currencySymbol: "Rs.",
-    deliveryFee: 150,
-    freeDeliveryThreshold: 1500,
-    jazzcashNumber: "0302-1981863",
-    easypaisaNumber: "0302-1981863",
-    bankTitle: "Maa Beta Kitchen (Irum Faisal)",
-    bankAccountNumber: "",
-    isOpen: true,
-    openingHours: "11:00 AM – 11:00 PM (Daily)",
-    adminPin: "admin123",
+    ...DEFAULT_PUBLIC_SETTINGS,
+    adminPin: (process.env.ADMIN_PIN ?? "").trim(),
   },
   menu: [
     {
@@ -117,7 +103,7 @@ const INITIAL_DB: KitchenDatabase = {
       price: 200,
       priceLabel: "Rs. 200",
       whatsappText: "I want to order Daal Maash (Rs. 200)",
-      image: "/images/tiffin-box.jpg",
+      image: "",
       isVeg: true,
       isSignature: false,
       isAvailable: true,
@@ -153,7 +139,7 @@ const INITIAL_DB: KitchenDatabase = {
       price: 200,
       priceLabel: "Rs. 200",
       whatsappText: "I want to order 1 Anda Channa (Rs. 200)",
-      image: "/images/daal-channa.jpg",
+      image: "",
       isVeg: false,
       isSignature: false,
       isAvailable: true,
@@ -225,7 +211,7 @@ const INITIAL_DB: KitchenDatabase = {
       description: "Chilled rich cocoa drink topped with creamy foam.",
       category: "Drinks (Coming Soon)",
       price: 0,
-      priceLabel: "Rs. ?",
+      priceLabel: "Coming Soon",
       badge: "Coming Soon",
       image: "/images/ice-chocolate.jpg",
       isVeg: true,
@@ -243,9 +229,9 @@ const INITIAL_DB: KitchenDatabase = {
       description: "Warm velvety chocolate drink made fresh to order.",
       category: "Drinks (Coming Soon)",
       price: 0,
-      priceLabel: "Rs. ?",
+      priceLabel: "Coming Soon",
       badge: "Coming Soon",
-      image: "/images/ice-chocolate.jpg",
+      image: "",
       isVeg: true,
       isSignature: false,
       isAvailable: false,
@@ -261,9 +247,9 @@ const INITIAL_DB: KitchenDatabase = {
       description: "Fresh seasonal fruit juices served chilled.",
       category: "Drinks (Coming Soon)",
       price: 0,
-      priceLabel: "Rs. ?",
+      priceLabel: "Coming Soon",
       badge: "Coming Soon",
-      image: "/images/ice-chocolate.jpg",
+      image: "",
       isVeg: true,
       isSignature: false,
       isAvailable: false,
@@ -279,9 +265,9 @@ const INITIAL_DB: KitchenDatabase = {
       description: "Refreshing house mocktail fruit blend.",
       category: "Drinks (Coming Soon)",
       price: 0,
-      priceLabel: "Rs. ?",
+      priceLabel: "Coming Soon",
       badge: "Coming Soon",
-      image: "/images/ice-chocolate.jpg",
+      image: "",
       isVeg: true,
       isSignature: false,
       isAvailable: false,
@@ -297,9 +283,9 @@ const INITIAL_DB: KitchenDatabase = {
       description: "Sweet chilled flavored milk drink.",
       category: "Drinks (Coming Soon)",
       price: 0,
-      priceLabel: "Rs. ?",
+      priceLabel: "Coming Soon",
       badge: "Coming Soon",
-      image: "/images/ice-chocolate.jpg",
+      image: "",
       isVeg: true,
       isSignature: false,
       isAvailable: false,
@@ -314,20 +300,20 @@ const INITIAL_DB: KitchenDatabase = {
     {
       id: "plan-biryani-golgappay",
       name: "Biryani & Golgappay Duo",
-      subtitle: "Best-selling lunch + evening snack combo",
+      subtitle: "Lunch + evening snack meal combo",
       price: 360,
       billingCycle: "Single Meal Combo",
       badge: "Popular",
       itemsIncluded: [
-        "1 Plate Chicken Biryani (Rs. 160)",
-        "1 Plate Crispy Golgappay (Rs. 200)",
+        "Chicken Biryani (Rs. 160)",
+        "Golgappay (Rs. 200)",
         "Fresh Mint Khatta Pani & Tamarind Chutney",
       ],
     },
     {
       id: "plan-karahi-nihari-feast",
       name: "Desi Dinner Feast",
-      subtitle: "Ideal for family dinner at home",
+      subtitle: "Family dinner meal combo",
       price: 700,
       billingCycle: "Serves 2-3",
       badge: "Bestseller",
@@ -340,13 +326,13 @@ const INITIAL_DB: KitchenDatabase = {
     {
       id: "plan-weekly-daal-biryani",
       name: "Daily Comfort Box",
-      subtitle: "Homestyle daal & rice comfort meal",
+      subtitle: "Homestyle daal & rice meal combo",
       price: 500,
       billingCycle: "Full Meal Box",
       itemsIncluded: [
         "Daal Maash or Daal Channa (Rs. 200)",
         "1 Anda Channa (Rs. 200)",
-        "Simple Biryani Plate (Rs. 100)",
+        "Simple Biryani (Rs. 100)",
       ],
     },
   ],
@@ -425,10 +411,15 @@ async function writeLocalDb(data: KitchenDatabase): Promise<void> {
 }
 
 export async function readDb(): Promise<KitchenDatabase> {
-  if (isPgEnabled()) {
-    return pgReadDb(INITIAL_DB);
-  }
-  return readLocalDb();
+  const raw = isPgEnabled() ? await pgReadDb(INITIAL_DB) : await readLocalDb();
+  const syncedCombos = buildMealCombosFromMenu(
+    raw.menu,
+    raw.settings.currencySymbol || DEFAULT_PUBLIC_SETTINGS.currencySymbol
+  );
+  return {
+    ...raw,
+    tiffinPlans: syncedCombos.length > 0 ? syncedCombos : raw.tiffinPlans,
+  };
 }
 
 export async function getMenuItems(): Promise<MenuItem[]> {
@@ -637,7 +628,16 @@ export async function getPublicSettings(): Promise<
 
 export async function verifyAdminPin(pin: string): Promise<boolean> {
   const db = await readDb();
-  return db.settings.adminPin === pin;
+  const expected = db.settings.adminPin.trim();
+  const provided = pin.trim();
+  if (!expected || !provided || provided.length !== expected.length) {
+    return false;
+  }
+  try {
+    return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expected));
+  } catch {
+    return false;
+  }
 }
 
 export async function updateSettings(

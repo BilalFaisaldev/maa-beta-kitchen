@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { isAdminRequest } from "@/lib/admin-auth";
+import { auth } from "@clerk/nextjs/server";
+import { isAdminRequest, isClerkConfigured } from "@/lib/admin-auth";
 import { deleteOrder, getOrderById, updateOrderStatus } from "@/lib/db";
-import type { OrderStatus } from "@/lib/types";
+import type { Order, OrderStatus } from "@/lib/types";
 
 const VALID_STATUSES: OrderStatus[] = [
   "Pending",
@@ -11,8 +12,29 @@ const VALID_STATUSES: OrderStatus[] = [
   "Cancelled",
 ];
 
+function toPublicTrackingView(order: Order) {
+  return {
+    id: order.id,
+    status: order.status,
+    orderType: order.orderType,
+    deliverySlot: order.deliverySlot,
+    items: order.items.map((item) => ({
+      menuItemId: item.menuItemId,
+      name: item.name,
+      price: item.price,
+      quantity: item.quantity,
+    })),
+    subtotal: order.subtotal,
+    discountAmount: order.discountAmount,
+    deliveryFee: order.deliveryFee,
+    total: order.total,
+    createdAt: order.createdAt,
+    updatedAt: order.updatedAt,
+  };
+}
+
 export async function GET(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
@@ -20,7 +42,23 @@ export async function GET(
   if (!order) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
-  return NextResponse.json({ order });
+
+  const isAdmin = await isAdminRequest(req);
+  let isOrderOwner = false;
+  if (!isAdmin && order.userId && isClerkConfigured()) {
+    try {
+      const { userId } = await auth();
+      isOrderOwner = Boolean(userId && userId === order.userId);
+    } catch {
+      isOrderOwner = false;
+    }
+  }
+
+  if (isAdmin || isOrderOwner) {
+    return NextResponse.json({ order });
+  }
+
+  return NextResponse.json({ order: toPublicTrackingView(order) });
 }
 
 export async function PATCH(

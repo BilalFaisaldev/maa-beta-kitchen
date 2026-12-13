@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SignUp } from "@clerk/nextjs";
 import Navbar from "@/components/Navbar";
@@ -6,6 +7,12 @@ import Footer from "@/components/Footer";
 import { isClerkConfigured } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Sign Up | Maa Beta Kitchen",
+  description:
+    "Create your Maa Beta Kitchen account to track your orders and enjoy faster checkout in Karachi.",
+};
 
 export default function SignUpPage() {
   const clerkReady = isClerkConfigured();

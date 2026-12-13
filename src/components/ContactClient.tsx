@@ -152,24 +152,22 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
               </div>
             </a>
 
-            <a
-              href={initialSettings.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-[#e7d8c0] bg-white p-5 shadow-xs transition hover:border-[#c87e1a]"
-            >
+            <div className="flex items-center gap-4 rounded-2xl border border-[#e7d8c0] bg-white p-5 shadow-xs">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f6ede0] text-[#23150b]">
                 <MapPinIcon className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#7c6a5e]">
-                  Location
+                  Service City &amp; Pickup
                 </p>
-                <p className="text-base font-extrabold text-[#23150b]">
-                  {initialSettings.address} (Open in Maps)
+                <p className="text-sm font-extrabold text-[#23150b]">
+                  {initialSettings.address}
+                </p>
+                <p className="mt-0.5 text-xs text-[#6e5d52]">
+                  Delivery area &amp; Kitchen Pickup directions are confirmed on WhatsApp.
                 </p>
               </div>
-            </a>
+            </div>
 
             <div className="rounded-2xl border border-[#e7d8c0] bg-[#23150b] p-5 text-white">
               <p className="text-xs font-bold uppercase tracking-wider text-[#f2be49]">
@@ -231,10 +229,14 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]"
+                      >
                         Your Name *
                       </label>
                       <input
+                        id="contact-name"
                         required
                         type="text"
                         value={contactName}
@@ -244,10 +246,14 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]"
+                      >
                         Phone / WhatsApp *
                       </label>
                       <input
+                        id="contact-phone"
                         required
                         type="tel"
                         value={contactPhone}
@@ -260,10 +266,14 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                      <label
+                        htmlFor="contact-date"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]"
+                      >
                         Event / Delivery Date
                       </label>
                       <input
+                        id="contact-date"
                         type="date"
                         value={contactDate}
                         onChange={(e) => setContactDate(e.target.value)}
@@ -271,10 +281,14 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                      <label
+                        htmlFor="contact-guests"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]"
+                      >
                         Estimated People / Plates
                       </label>
                       <input
+                        id="contact-guests"
                         type="number"
                         min={1}
                         value={contactGuests}
@@ -285,23 +299,31 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                    <label
+                      htmlFor="contact-address"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]"
+                    >
                       Karachi Area / Delivery Address
                     </label>
                     <input
+                      id="contact-address"
                       type="text"
                       value={contactAddress}
                       onChange={(e) => setContactAddress(e.target.value)}
-                      placeholder="e.g. Gulshan-e-Iqbal / DHA / Clifton, Karachi"
+                      placeholder="Karachi area / delivery address"
                       className="mt-1.5 w-full rounded-xl border border-[#e2d1b5] px-3.5 py-2.5 text-sm focus:border-[#c87e1a] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]">
+                    <label
+                      htmlFor="contact-notes"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#6e5d52]"
+                    >
                       Menu Selection / Message *
                     </label>
                     <textarea
+                      id="contact-notes"
                       required
                       rows={4}
                       value={contactNotes}
@@ -324,33 +346,26 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
           </div>
         </div>
 
-        {/* Interactive Karachi Location Map */}
-        <div className="mt-12 overflow-hidden rounded-3xl border border-[#e7d8c0] bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7d8c0] px-6 py-4">
+        {/* Delivery Coverage & Kitchen Pickup Info */}
+        <div className="mt-12 rounded-3xl border border-[#e7d8c0] bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h2 className="font-serif text-xl font-bold text-[#23150b]">
-                Our Kitchen Location &amp; Delivery Area
+                Delivery Across Karachi &amp; Kitchen Pickup
               </h2>
-              <p className="text-xs text-[#6e5d52]">
-                Serving fresh homemade food across {initialSettings.address}
+              <p className="mt-1 text-xs leading-relaxed text-[#6e5d52] sm:text-sm">
+                Serving fresh home-cooked food in {initialSettings.address}. Kitchen Pickup is available — exact delivery coverage and pickup directions are confirmed directly on WhatsApp ({initialSettings.phone}).
               </p>
             </div>
             <a
-              href={initialSettings.mapsUrl}
+              href={`https://wa.me/${initialSettings.whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="rounded-xl bg-[#23150b] px-4 py-2 text-xs font-bold text-white hover:bg-[#c87e1a]"
+              className="shrink-0 rounded-xl bg-[#2f5233] px-5 py-3 text-center text-xs font-bold text-white hover:bg-[#233f26]"
             >
-              Open Exact Pin in Google Maps →
+              Confirm Area on WhatsApp →
             </a>
           </div>
-          <iframe
-            title="Maa Beta Kitchen Karachi Map"
-            src="https://maps.google.com/maps?q=Karachi,Pakistan&t=&z=12&ie=UTF8&iwloc=&output=embed"
-            className="h-72 w-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
         </div>
       </main>
 

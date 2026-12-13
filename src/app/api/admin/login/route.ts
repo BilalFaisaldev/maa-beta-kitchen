@@ -9,8 +9,11 @@ import { getDatabaseMode, readDb, verifyAdminPin } from "@/lib/db";
 
 export async function GET(req: Request) {
   const status = await getAdminAuthStatus(req);
+  if (!status.authenticated) {
+    return NextResponse.json({ authenticated: false });
+  }
   return NextResponse.json({
-    authenticated: status.authenticated,
+    authenticated: true,
     mode: status.mode,
     clerkEnabled: isClerkConfigured(),
     dbMode: getDatabaseMode(),
@@ -31,10 +34,18 @@ export async function POST(req: Request) {
 
     const db = await readDb();
     const token = signAdminToken(db.settings.adminPin);
+    if (!token) {
+      return NextResponse.json(
+        { error: "Admin PIN is not configured on the server." },
+        { status: 500 }
+      );
+    }
+
     const res = NextResponse.json({ authenticated: true, mode: "pin" });
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });

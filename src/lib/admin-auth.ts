@@ -4,8 +4,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { readDb } from "./db";
 
 const SESSION_COOKIE = "hk_admin_session";
-const TOKEN_SALT = "ghar-ka-zaika-admin-v1";
-const DEFAULT_ADMIN_API_KEY = "mbk-admin-secret-2026";
+const TOKEN_CONTEXT = "mbk-admin-session-v1";
 
 export function isClerkConfigured(): boolean {
   return Boolean(
@@ -16,9 +15,9 @@ export function isClerkConfigured(): boolean {
 
 export function isValidAdminApiKey(req?: Request): boolean {
   if (!req) return false;
-  const provided = req.headers.get("x-admin-api-key")?.trim();
-  const expected = (process.env.ADMIN_API_KEY || DEFAULT_ADMIN_API_KEY).trim();
-  if (!provided || !expected || provided.length !== expected.length) {
+  const expected = (process.env.ADMIN_API_KEY ?? "").trim();
+  const provided = req.headers.get("x-admin-api-key")?.trim() ?? "";
+  if (!expected || !provided || provided.length !== expected.length) {
     return false;
   }
   try {
@@ -29,8 +28,11 @@ export function isValidAdminApiKey(req?: Request): boolean {
 }
 
 export function signAdminToken(pin: string): string {
+  const cleanPin = pin.trim();
+  if (!cleanPin) return "";
+  const secret = (process.env.ADMIN_SESSION_SECRET ?? "").trim();
   return crypto
-    .createHmac("sha256", `${TOKEN_SALT}:${pin}`)
+    .createHmac("sha256", `${TOKEN_CONTEXT}:${secret}:${cleanPin}`)
     .update("admin-authenticated")
     .digest("hex");
 }
@@ -79,9 +81,13 @@ export async function getAdminAuthStatus(req?: Request): Promise<{
 
   const db = await readDb();
   const expectedToken = signAdminToken(db.settings.adminPin);
+  if (!expectedToken) {
+    return { authenticated: false, mode: "none" };
+  }
+
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
-  if (token) {
+  if (token && token.length === expectedToken.length) {
     try {
       if (
         crypto.timingSafeEqual(Buffer.from(token), Buffer.from(expectedToken))
@@ -106,18 +112,24 @@ export async function isAdminRequest(req?: Request): Promise<boolean> {
   }
 
   const db = await readDb();
-  const expectedToken = signAdminToken(db.settings.adminPin);
+  const cleanPin = db.settings.adminPin.trim();
+  const expectedToken = signAdminToken(cleanPin);
+  if (!cleanPin || !expectedToken) return false;
 
   if (req) {
-    const headerPin = req.headers.get("x-admin-pin");
-    if (headerPin && headerPin === db.settings.adminPin) {
+    const headerPin = req.headers.get("x-admin-pin")?.trim() ?? "";
+    if (
+      headerPin &&
+      headerPin.length === cleanPin.length &&
+      crypto.timingSafeEqual(Buffer.from(headerPin), Buffer.from(cleanPin))
+    ) {
       return true;
     }
   }
 
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
-  if (!token) return false;
+  if (!token || token.length !== expectedToken.length) return false;
 
   try {
     return crypto.timingSafeEqual(

@@ -3,7 +3,7 @@
 import React from "react";
 import type { MenuItem } from "@/lib/types";
 import { useCart } from "./CartContext";
-import { ClockIcon, MinusIcon, PlusIcon } from "./Icons";
+import { ChefHatIcon, ClockIcon, MinusIcon, PlusIcon } from "./Icons";
 
 interface MenuCardProps {
   item: MenuItem;
@@ -25,11 +25,23 @@ export default function MenuCard({ item }: MenuCardProps) {
       }`}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-[#f6ede0]">
-        <img
-          src={item.image}
-          alt={item.name}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.name}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#fdf5e6] via-[#f6ede0] to-[#ebd9bf] px-4 text-center">
+            <ChefHatIcon className="h-9 w-9 text-[#c87e1a]" />
+            <span className="font-serif text-sm font-bold text-[#23150b]">
+              {item.name}
+            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#756256]">
+              Photo Coming Soon
+            </span>
+          </div>
+        )}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {item.badge && (
             <span className="rounded-full bg-[#23150b]/90 px-2.5 py-1 text-[11px] font-extrabold text-[#f2be49] shadow-xs">
@@ -80,8 +92,10 @@ export default function MenuCard({ item }: MenuCardProps) {
             </h3>
           </div>
           <span className="shrink-0 text-lg font-extrabold text-[#c87e1a]">
-            {item.priceLabel ||
-              `${settings.currencySymbol} ${item.price.toLocaleString()}`}
+            {item.isComingSoon
+              ? "Coming Soon"
+              : item.priceLabel ||
+                `${settings.currencySymbol} ${item.price.toLocaleString()}`}
           </span>
         </div>
 
@@ -101,7 +115,7 @@ export default function MenuCard({ item }: MenuCardProps) {
         <div className="mt-auto pt-4 border-t border-[#f2e9de] space-y-2">
           {item.isComingSoon ? (
             <div className="rounded-xl bg-[#fdf9f2] py-2.5 text-center text-xs font-extrabold uppercase tracking-wider text-[#8c786a]">
-              Launching Soon • Price TBA (Rs. ?)
+              Launching Soon • Price TBA
             </div>
           ) : (
             <>
